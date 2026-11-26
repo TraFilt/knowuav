@@ -84,3 +84,12 @@ s.was{color:var(--muted);text-decoration-color:var(--signal);text-decoration-thi
 .offerbar{display:flex;justify-content:center;align-items:center;gap:6px 16px;flex-wrap:wrap;background:linear-gradient(90deg,#ff8f45,#f2b25c);color:#1a0d02;font-size:14px;padding:8px 14px;text-align:center;text-decoration:none;position:relative;z-index:60}
 .offerbar b{font-weight:700}.offerbar s{opacity:.7;text-decoration-thickness:2px}
 .offerbar .cd{background:#1a0d0214;border-radius:999px;padding:2px 10px}
+
+/* temporary swapped identity (sand ground, green accent) — enabled by the inline timer in each page's head */
+html.ku-swap{
+  --ground:#d8bf86; --panel:#ceb47b; --panel2:#c5aa70; --line:#b39859; --line2:#9c8148;
+  --sand:#16301f; --sand-dim:#2e5439; --signal:#b4500d; --ok:#17733d; --bad:#a8231c;
+  --text:#0c1a10; --muted:#2f4433; --faint:#4f5f4a; --ink:#eadfbd;
+  color-scheme:light;
+}
+html.ku-swap .brand img{filter:brightness(0) opacity(.82)}

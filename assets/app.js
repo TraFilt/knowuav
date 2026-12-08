@@ -524,8 +524,29 @@ async function vAccount(){
         ${(pays && pays.length) ? `<div class="tbl-wrap"><table class="hist"><tr><th>التاريخ</th><th>المبلغ</th><th>الحالة</th></tr>${pays.map(p => `<tr><td>${fmtDate(p.created_at)}</td><td class="mono">${AR(p.amount ?? '')} ر.س</td><td>${stLbl[p.status]||''}</td></tr>`).join('')}</table></div>` : '<p class="note">لا توجد مدفوعات بعد.</p>'}
         <p class="note" style="margin-top:12px">للدعم: <span class="mono" dir="ltr">${K.EMAIL}</span></p>
       </div>
+    </div>
+    <div class="card acc-del">
+      <h3 style="font-size:18px">حذف الحساب نهائياً</h3>
+      <p class="note" style="margin:6px 0 10px">يُحذف حسابك وتقدّمك وتفعيلك ومدفوعاتك ومكانك في لوحة الصدارة، وما يمكن استرجاعها. وإذا كان حسابك مفعّل ما يُسترد المبلغ.</p>
+      <button class="btn sm danger" id="acc-del-open" type="button">حذف حسابي</button>
+      <div id="acc-del-box" hidden style="display:grid;gap:8px;margin-top:10px">
+        <label class="field">للتأكيد اكتب كلمة «حذف»<input id="acc-del-txt" autocomplete="off"></label>
+        <div class="row" style="gap:8px"><button class="btn sm danger" id="acc-del-go" type="button" disabled>احذف حسابي نهائياً</button><button class="btn sm" id="acc-del-no" type="button">تراجع</button></div>
+      </div>
     </div>`;
   $('#logout').onclick = async () => { await sb.auth.signOut(); location.href = '/'; };
+  const dBox = $('#acc-del-box'), dTxt = $('#acc-del-txt'), dGo = $('#acc-del-go');
+  $('#acc-del-open').onclick = () => { dBox.hidden = false; $('#acc-del-open').hidden = true; dTxt.focus(); };
+  $('#acc-del-no').onclick = () => { dBox.hidden = true; $('#acc-del-open').hidden = false; dTxt.value = ''; dGo.disabled = true; };
+  dTxt.oninput = () => { dGo.disabled = dTxt.value.trim() !== 'حذف'; };
+  dGo.onclick = async () => {
+    dGo.disabled = true; dGo.textContent = 'جارٍ الحذف…';
+    const { error } = await sb.rpc('delete_my_account', { p_confirm: dTxt.value.trim() });
+    if(error){ dGo.disabled = false; dGo.textContent = 'احذف حسابي نهائياً'; return toast(/admin/.test(error.message) ? 'حساب الأدمن ما ينحذف من هنا.' : 'تعذّر حذف الحساب: ' + error.message, 1); }
+    try{ Object.keys(localStorage).filter(k => k.startsWith('ku_')).forEach(k => localStorage.removeItem(k)); }catch(e){}
+    await sb.auth.signOut().catch(() => {});
+    alert('تم حذف حسابك نهائياً.'); location.href = '/';
+  };
   const saveProf = async (avatarUrl) => {
     const { error } = await sb.rpc('set_my_profile', { p_name: $('#prof-name').value, p_avatar: avatarUrl });
     if(error){ toast(/bad avatar/.test(error.message) ? 'تعذّر حفظ الصورة.' : 'تعذّر الحفظ: ' + error.message, 1); return false; }

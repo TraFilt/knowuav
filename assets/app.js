@@ -206,7 +206,7 @@ $('#g-btn').onclick = async () => {
   const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/app' } });
   if(error) $('#au-err').textContent = 'تعذّر الدخول بقوقل حالياً. جرّب البريد الإلكتروني.';
 };
-const AUTH_ERR = m => /Invalid login/i.test(m) ? 'البريد أو كلمة المرور غير صحيحة.' : /already registered|already exists/i.test(m) ? 'هذا البريد مسجّل مسبقاً. سجّل دخولك بدلاً من ذلك.' :
+const AUTH_ERR = m => /banned/i.test(m) ? 'هذا الحساب محذوف.' : /Invalid login/i.test(m) ? 'البريد أو كلمة المرور غير صحيحة.' : /already registered|already exists/i.test(m) ? 'هذا البريد مسجّل مسبقاً. سجّل دخولك بدلاً من ذلك.' :
   /Email not confirmed/i.test(m) ? 'أكّد بريدك من الرسالة التي وصلتك ثم سجّل الدخول.' : /Password should be/i.test(m) ? 'كلمة المرور قصيرة. استخدم ٦ أحرف على الأقل.' : /rate limit/i.test(m) ? 'محاولات كثيرة. انتظر دقيقة ثم حاول.' : 'حدث خطأ: ' + m;
 $('#au-form').onsubmit = async e => {
   e.preventDefault();
@@ -527,7 +527,7 @@ async function vAccount(){
     </div>
     <div class="card acc-del">
       <h3 style="font-size:18px">حذف الحساب نهائياً</h3>
-      <p class="note" style="margin:6px 0 10px">يُحذف حسابك وتقدّمك وتفعيلك ومدفوعاتك ومكانك في لوحة الصدارة، وما يمكن استرجاعها. وإذا كان حسابك مفعّل ما يُسترد المبلغ.</p>
+      <p class="note" style="margin:6px 0 10px">يُحذف حسابك ويختفي من الموقع ولوحة الصدارة، وما تقدر تدخل عليه مرة ثانية. وإذا كان حسابك مفعّل ما يُسترد المبلغ.</p>
       <button class="btn sm danger" id="acc-del-open" type="button">حذف حسابي</button>
       <div id="acc-del-box" hidden style="display:grid;gap:8px;margin-top:10px">
         <label class="field">للتأكيد اكتب كلمة «حذف»<input id="acc-del-txt" autocomplete="off"></label>

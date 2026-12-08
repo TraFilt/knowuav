@@ -143,7 +143,7 @@ table.t tbody tr:hover{background:#ffffff06}
   const ini = p => esc(((p.full_name || p.email || '?').trim()[0] || '?').toUpperCase());
   const avatar = p => `<span class="av">${p.avatar_url ? `<img src="${esc(p.avatar_url)}" alt="" loading="lazy">` : ini(p)}</span>`;
   const isAct = p => p.active_until && new Date(p.active_until) > new Date() && !p.blocked;
-  const status = p => (p.blocked ? '<span class="chip bad">موقوف</span>' : isAct(p) ? '<span class="chip ok">مفعّل</span>' : '<span class="chip">مجاني</span>') + (p.is_admin ? ' <span class="chip sand">مسؤول</span>' : '');
+  const status = p => (p.deleted_at ? '<span class="chip bad">محذوف</span>' : p.blocked ? '<span class="chip bad">موقوف</span>' : isAct(p) ? '<span class="chip ok">مفعّل</span>' : '<span class="chip">مجاني</span>') + (p.is_admin ? ' <span class="chip sand">مسؤول</span>' : '');
   const copy = t => { try { navigator.clipboard.writeText(t); toast('تم النسخ'); } catch(e){} };
 
   const { data: { session } } = await sb.auth.getSession();
